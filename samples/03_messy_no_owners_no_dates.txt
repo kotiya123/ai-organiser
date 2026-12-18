@@ -1,0 +1,8 @@
+Standup - Tuesday
+- login page broken on mobile??
+- need to look at slow dashboard queries
+- deploy pipeline flaky, must fix
+- discussed moving to Postgres, no decision yet
+- Lerato will write the migration plan
+- someone needs to update the README
+- please review PR #42 asap

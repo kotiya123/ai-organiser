@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Organiser</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <h1>AI Organiser</h1>
+  <p class="engine" id="engine">{% if ai_on %}AI extraction on{% else %}Rule-based mode (no AI key set){% endif %}</p>
+</header>
+
+<main class="layout">
+  <section class="capture" aria-labelledby="cap-h">
+    <h2 id="cap-h">Paste messy notes</h2>
+    <label for="title" class="sr">Title (optional)</label>
+    <input id="title" type="text" placeholder="Title (optional)">
+    <label for="notes" class="sr">Notes</label>
+    <textarea id="notes" rows="12" placeholder="Meeting notes, a voice-note transcript, a brain dump…"></textarea>
+    <div class="row">
+      <button id="extract" class="primary">Extract tasks</button>
+      <button id="sample" class="ghost" type="button">Load an example</button>
+    </div>
+    <p id="msg" class="msg" role="status" aria-live="polite"></p>
+    <div id="result"></div>
+  </section>
+
+  <section class="board">
+    <nav class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="today">Today</button>
+      <button role="tab" aria-selected="false" data-tab="projects">By project</button>
+      <button role="tab" aria-selected="false" data-tab="ask">Ask my notes</button>
+    </nav>
+    <div id="view"></div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
