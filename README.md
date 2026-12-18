@@ -5,7 +5,7 @@ Paste messy notes (meeting notes, a voice-note transcript, a brain dump) and get
 ## Run it locally
 
 ```bash
-git clone <this-repo> && cd ai-organiser
+git clone https://github.com/kotiya123/ai-organiser.git && cd ai-organiser
 python -m venv venv && source venv/bin/activate      # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env                                  # optional: Windows PowerShell: Copy-Item .env.example .env
@@ -61,7 +61,7 @@ Each fix that can be unit-tested has a test in `tests/test_app.py`.
 
 ## Testing
 
-`samples/` has four note sets: structured meeting notes, a rambling voice-note transcript, a standup with no owners or dates, and a notes-with-no-tasks edge case. `python -m pytest` runs 22 tests over dates, extraction, API behaviour, validation and the fallback path. Tests never call a real API.
+`samples/` has four note sets: structured meeting notes, a rambling voice-note transcript, a standup with no owners or dates, and a notes-with-no-tasks edge case. `python -m pytest` runs 23 tests over dates, extraction, API behaviour, validation and the fallback path. Tests never call a real API.
 
 ## What doesn't work yet / honest limits
 
@@ -71,6 +71,7 @@ Each fix that can be unit-tested has a test in `tests/test_app.py`.
 - Vague dates like "next week" are resolved to a guessed Friday, and "by Friday" said on a Friday means that same day.
 - Single user, no login. Tasks assigned to anyone other than "Me" are treated as someone else's.
 - Dates with no year assume the current year (or next, if clearly past). Times of day are ignored.
+- When the AI is unavailable (for example Google returns HTTP 503 "high demand"), the app falls back to the rule-based extractor and shows the real error. Tasks created by the fallback can be worded differently from AI ones, so near-duplicates can appear. A simple retry with backoff is the next improvement.
 
 ## With more time
 
@@ -80,4 +81,3 @@ Each fix that can be unit-tested has a test in `tests/test_app.py`.
 - Evaluate the AI extractor on a labelled set of notes (precision/recall) and store the results in the repo.
 - Deploy a live demo (Render / Fly) and add a 3-minute walkthrough video.
 
-- When the AI is unavailable (for example Google returns HTTP 503 "high demand"), the app falls back to the rule-based extractor and shows the real error. Tasks created by the fallback can be worded differently from AI ones, so near-duplicates can appear. A simple retry with backoff is the next improvement.
